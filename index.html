@@ -15,90 +15,105 @@
   <style>
     * { margin:0; padding:0; box-sizing:border-box; }
     :root {
-      --navy:#0D2B45; --navy-mid:#1A4A6B; --accent:#2A8FC1;
-      --accent-light:#E6F4FB; --text-main:#1A2535; --text-muted:#5A6A7A;
-      --border:rgba(0,0,0,0.08); --white:#ffffff; --bg-light:#F7F9FC;
+      --green: #2E8B2E;
+      --green-dark: #1E6B1E;
+      --green-mid: #3AA03A;
+      --green-light: #E8F5E8;
+      --green-pale: #F2FAF2;
+      --black: #231815;
+      --text-main: #231815;
+      --text-muted: #5A6A5A;
+      --border: rgba(46,139,46,0.12);
+      --white: #ffffff;
+      --bg-light: #F7FBF7;
     }
     html { scroll-behavior: smooth; }
     body { font-family:'Noto Sans KR','Noto Sans',sans-serif; color:var(--text-main); background:var(--white); }
 
     /* NAV */
     .nav {
-      background:var(--navy); padding:0 2.5rem;
+      background:var(--black);
+      padding:0 2rem;
       display:flex; align-items:center; justify-content:space-between;
-      height:64px; position:sticky; top:0; z-index:100;
-      box-shadow:0 2px 12px rgba(0,0,0,0.15);
+      height:56px; position:sticky; top:0; z-index:100;
+      box-shadow:0 1px 8px rgba(0,0,0,0.25);
     }
-    .nav-logo { font-size:20px; font-weight:700; color:var(--white); letter-spacing:0.03em; text-decoration:none; }
-    .nav-logo span { color:#5BC5F0; }
+    .nav-logo {
+      display:flex; align-items:center; text-decoration:none;
+      background:white;
+      padding:5px 12px;
+      border-radius:3px;
+      height:40px;
+    }
+    .nav-logo img { height:30px; width:auto; display:block; }
     .nav-right { display:flex; align-items:center; gap:2rem; }
     .nav-links { display:flex; gap:2rem; }
     .nav-links a { font-size:13px; color:rgba(255,255,255,0.75); text-decoration:none; letter-spacing:0.04em; cursor:pointer; transition:color 0.2s; }
-    .nav-links a:hover { color:#5BC5F0; }
-    .lang-toggle { display:flex; border:1px solid rgba(255,255,255,0.25); border-radius:4px; overflow:hidden; }
-    .lang-btn { font-size:12px; font-weight:600; padding:5px 13px; cursor:pointer; border:none; background:transparent; color:rgba(255,255,255,0.55); letter-spacing:0.06em; transition:all 0.2s; }
-    .lang-btn.active { background:#5BC5F0; color:var(--navy); }
+    .nav-links a:hover { color:#6FCF6F; }
+    .lang-toggle { display:flex; border:1px solid rgba(255,255,255,0.2); border-radius:4px; overflow:hidden; }
+    .lang-btn { font-size:12px; font-weight:600; padding:5px 13px; cursor:pointer; border:none; background:transparent; color:rgba(255,255,255,0.5); letter-spacing:0.06em; transition:all 0.2s; }
+    .lang-btn.active { background:var(--green); color:var(--white); }
     .lang-btn:not(.active):hover { color:var(--white); }
 
     /* HERO */
     .hero {
-      background:linear-gradient(135deg, var(--navy) 0%, var(--navy-mid) 60%, #1E6EA0 100%);
+      background: linear-gradient(135deg, var(--black) 0%, #2A2A2A 50%, #1E4A1E 100%);
       padding:6rem 2.5rem 5rem; position:relative; overflow:hidden;
     }
-    .hero::before { content:''; position:absolute; right:-80px; top:-80px; width:500px; height:500px; border-radius:50%; border:1px solid rgba(91,197,240,0.1); }
-    .hero::after { content:''; position:absolute; right:60px; top:60px; width:300px; height:300px; border-radius:50%; border:1px solid rgba(91,197,240,0.07); }
+    .hero::before { content:''; position:absolute; right:-60px; top:-60px; width:480px; height:480px; border-radius:50%; border:1px solid rgba(46,139,46,0.15); }
+    .hero::after { content:''; position:absolute; right:60px; top:60px; width:280px; height:280px; border-radius:50%; border:1px solid rgba(46,139,46,0.08); }
     .hero-eyebrow { display:flex; align-items:center; gap:10px; margin-bottom:1.4rem; }
-    .eyebrow-badge { font-size:10px; font-weight:700; letter-spacing:0.2em; text-transform:uppercase; background:rgba(91,197,240,0.15); color:#5BC5F0; border:1px solid rgba(91,197,240,0.35); padding:5px 14px; border-radius:100px; }
-    .eyebrow-line { height:1px; width:40px; background:rgba(91,197,240,0.3); }
-    .eyebrow-co { font-size:11px; color:rgba(255,255,255,0.4); letter-spacing:0.1em; }
+    .eyebrow-badge { font-size:10px; font-weight:700; letter-spacing:0.2em; text-transform:uppercase; background:rgba(46,139,46,0.2); color:#6FCF6F; border:1px solid rgba(46,139,46,0.4); padding:5px 14px; border-radius:100px; }
+    .eyebrow-line { height:1px; width:40px; background:rgba(46,139,46,0.35); }
+    .eyebrow-co { font-size:11px; color:rgba(255,255,255,0.35); letter-spacing:0.1em; }
     .hero h1 { font-size:2.6rem; font-weight:700; color:var(--white); line-height:1.35; max-width:580px; margin-bottom:0.6rem; }
-    .hero h1 em { font-style:normal; color:#5BC5F0; }
-    .hero-role { display:inline-flex; align-items:center; gap:8px; font-size:13px; font-weight:600; color:rgba(255,255,255,0.5); margin-bottom:1.5rem; letter-spacing:0.06em; }
-    .hero-role i { font-size:15px; color:#5BC5F0; }
-    .hero-sub { font-size:14.5px; color:rgba(255,255,255,0.65); line-height:1.88; max-width:480px; margin-bottom:2.2rem; }
+    .hero h1 em { font-style:normal; color:#6FCF6F; }
+    .hero-role { display:inline-flex; align-items:center; gap:8px; font-size:13px; font-weight:600; color:rgba(255,255,255,0.45); margin-bottom:1.5rem; letter-spacing:0.06em; }
+    .hero-role i { font-size:15px; color:#6FCF6F; }
+    .hero-sub { font-size:14.5px; color:rgba(255,255,255,0.6); line-height:1.88; max-width:480px; margin-bottom:2.2rem; }
     .hero-btns { display:flex; gap:12px; flex-wrap:wrap; }
-    .btn-primary { font-size:13px; font-weight:700; background:#5BC5F0; color:var(--navy); border:none; padding:12px 28px; border-radius:4px; cursor:pointer; font-family:inherit; transition:background 0.2s; text-decoration:none; display:inline-block; }
-    .btn-primary:hover { background:#7DD4F5; }
-    .btn-ghost { font-size:13px; font-weight:500; background:transparent; color:rgba(255,255,255,0.85); border:1px solid rgba(255,255,255,0.3); padding:12px 28px; border-radius:4px; cursor:pointer; font-family:inherit; transition:all 0.2s; text-decoration:none; display:inline-block; }
-    .btn-ghost:hover { border-color:rgba(255,255,255,0.6); color:var(--white); }
+    .btn-primary { font-size:13px; font-weight:700; background:var(--green); color:var(--white); border:none; padding:12px 28px; border-radius:4px; cursor:pointer; font-family:inherit; transition:background 0.2s; text-decoration:none; display:inline-block; }
+    .btn-primary:hover { background:var(--green-mid); }
+    .btn-ghost { font-size:13px; font-weight:500; background:transparent; color:rgba(255,255,255,0.8); border:1px solid rgba(255,255,255,0.25); padding:12px 28px; border-radius:4px; cursor:pointer; font-family:inherit; transition:all 0.2s; text-decoration:none; display:inline-block; }
+    .btn-ghost:hover { border-color:rgba(255,255,255,0.55); color:var(--white); }
 
     /* STATS */
     .stats-bar { background:var(--white); border-bottom:1px solid var(--border); padding:1.6rem 2.5rem; display:flex; }
     .stat-item { flex:1; text-align:center; border-right:1px solid var(--border); padding:0.3rem 0; }
     .stat-item:last-child { border-right:none; }
-    .stat-num { font-size:22px; font-weight:700; color:var(--navy); line-height:1.2; }
+    .stat-num { font-size:22px; font-weight:700; color:var(--green-dark); line-height:1.2; }
     .stat-label { font-size:11px; color:var(--text-muted); margin-top:3px; letter-spacing:0.04em; }
 
     /* SECTIONS */
     .section { padding:4rem 2.5rem; }
     .section-alt { background:var(--bg-light); }
-    .section-label { font-size:10px; font-weight:700; letter-spacing:0.25em; color:var(--accent); text-transform:uppercase; margin-bottom:0.5rem; }
-    .section-title { font-size:1.7rem; font-weight:700; color:var(--navy); margin-bottom:0.7rem; }
+    .section-label { font-size:10px; font-weight:700; letter-spacing:0.25em; color:var(--green); text-transform:uppercase; margin-bottom:0.5rem; }
+    .section-title { font-size:1.7rem; font-weight:700; color:var(--black); margin-bottom:0.7rem; }
     .section-desc { font-size:13.5px; color:var(--text-muted); line-height:1.82; max-width:540px; margin-bottom:2.4rem; }
 
     /* PRODUCTS */
     .product-grid { display:grid; grid-template-columns:repeat(3,1fr); gap:16px; }
     @media(max-width:700px){ .product-grid { grid-template-columns:1fr; } }
     .product-card { background:var(--white); border:1px solid var(--border); border-radius:8px; padding:1.5rem 1.3rem; position:relative; transition:box-shadow 0.2s, transform 0.2s; }
-    .product-card:hover { transform:translateY(-3px); box-shadow:0 8px 28px rgba(13,43,69,0.1); }
-    .product-card.featured { border-color:var(--accent); border-width:2px; }
-    .product-icon { width:40px; height:40px; background:var(--accent-light); border-radius:8px; display:flex; align-items:center; justify-content:center; margin-bottom:1rem; }
-    .product-icon i { font-size:20px; color:var(--accent); }
-    .product-card h3 { font-size:14px; font-weight:700; color:var(--navy); margin-bottom:0.5rem; }
+    .product-card:hover { transform:translateY(-3px); box-shadow:0 8px 28px rgba(46,139,46,0.1); }
+    .product-card.featured { border-color:var(--green); border-width:2px; }
+    .product-icon { width:40px; height:40px; background:var(--green-light); border-radius:8px; display:flex; align-items:center; justify-content:center; margin-bottom:1rem; }
+    .product-icon i { font-size:20px; color:var(--green); }
+    .product-card h3 { font-size:14px; font-weight:700; color:var(--black); margin-bottom:0.5rem; }
     .product-card p { font-size:12.5px; color:var(--text-muted); line-height:1.72; }
-    .product-badge { position:absolute; top:1rem; right:1rem; font-size:10px; font-weight:700; background:var(--accent); color:var(--white); padding:3px 10px; border-radius:100px; }
+    .product-badge { position:absolute; top:1rem; right:1rem; font-size:10px; font-weight:700; background:var(--green); color:var(--white); padding:3px 10px; border-radius:100px; }
     .source-tags { display:flex; flex-wrap:wrap; gap:5px; margin-top:0.9rem; }
-    .tag { font-size:10px; font-weight:500; background:var(--bg-light); color:var(--text-muted); padding:3px 9px; border-radius:100px; border:1px solid var(--border); }
+    .tag { font-size:10px; font-weight:500; background:var(--green-pale); color:var(--text-muted); padding:3px 9px; border-radius:100px; border:1px solid var(--border); }
 
     /* FLOW */
     .flow-row { display:flex; align-items:center; gap:8px; margin-bottom:12px; flex-wrap:wrap; }
     .flow-node { flex:1; min-width:90px; background:var(--white); border:1px solid var(--border); border-radius:8px; padding:1rem; text-align:center; }
-    .flow-node.hl { background:var(--navy); border-color:var(--navy); }
-    .fn-title { font-size:13px; font-weight:700; color:var(--navy); margin-bottom:3px; }
+    .flow-node.hl { background:var(--green-dark); border-color:var(--green-dark); }
+    .fn-title { font-size:13px; font-weight:700; color:var(--black); margin-bottom:3px; }
     .fn-sub { font-size:11px; color:var(--text-muted); }
     .hl .fn-title { color:var(--white); }
-    .hl .fn-sub { color:rgba(255,255,255,0.55); }
-    .flow-arrow { color:var(--accent); font-size:20px; flex-shrink:0; }
+    .hl .fn-sub { color:rgba(255,255,255,0.6); }
+    .flow-arrow { color:var(--green); font-size:20px; flex-shrink:0; }
 
     /* ABOUT */
     .about-grid { display:grid; grid-template-columns:1fr 1fr; gap:3rem; align-items:start; }
@@ -106,9 +121,9 @@
     .about-text p { font-size:13.5px; color:var(--text-muted); line-height:1.9; margin-bottom:1rem; }
     .about-highlights { display:flex; flex-direction:column; gap:10px; }
     .hl-item { display:flex; gap:12px; align-items:flex-start; padding:1rem 1.1rem; background:var(--white); border:1px solid var(--border); border-radius:8px; }
-    .hl-icon { width:32px; height:32px; background:var(--accent-light); border-radius:6px; display:flex; align-items:center; justify-content:center; flex-shrink:0; }
-    .hl-icon i { font-size:16px; color:var(--accent); }
-    .hl-t { font-size:13px; font-weight:700; color:var(--navy); margin-bottom:2px; }
+    .hl-icon { width:32px; height:32px; background:var(--green-light); border-radius:6px; display:flex; align-items:center; justify-content:center; flex-shrink:0; }
+    .hl-icon i { font-size:16px; color:var(--green); }
+    .hl-t { font-size:13px; font-weight:700; color:var(--black); margin-bottom:2px; }
     .hl-d { font-size:12px; color:var(--text-muted); line-height:1.5; }
 
     /* CONTACT */
@@ -116,33 +131,32 @@
     @media(max-width:700px){ .contact-grid { grid-template-columns:1fr; } }
     .contact-info { display:flex; flex-direction:column; gap:16px; }
     .ci-item { display:flex; gap:12px; align-items:flex-start; }
-    .ci-item i { font-size:17px; color:var(--accent); margin-top:2px; flex-shrink:0; }
+    .ci-item i { font-size:17px; color:var(--green); margin-top:2px; flex-shrink:0; }
     .ci-label { font-size:11px; color:var(--text-muted); margin-bottom:2px; }
     .ci-value { font-size:13.5px; font-weight:500; color:var(--text-main); line-height:1.6; }
     .ci-value.small { font-size:13px; }
     .contact-form { display:flex; flex-direction:column; gap:10px; }
     .contact-form input,.contact-form textarea,.contact-form select {
-      font-size:13px; background:var(--white); border:1px solid #dde3ea;
+      font-size:13px; background:var(--white); border:1px solid #ccdacc;
       border-radius:5px; padding:10px 13px; color:var(--text-main); width:100%;
       outline:none; transition:border-color 0.2s; font-family:inherit;
     }
-    .contact-form input:focus,.contact-form textarea:focus,.contact-form select:focus { border-color:var(--accent); }
+    .contact-form input:focus,.contact-form textarea:focus,.contact-form select:focus { border-color:var(--green); }
     .contact-form textarea { min-height:100px; resize:vertical; }
     .submit-btn {
-      font-size:13px; font-weight:700; background:var(--navy); color:var(--white);
+      font-size:13px; font-weight:700; background:var(--green); color:var(--white);
       border:none; padding:13px 24px; border-radius:5px; cursor:pointer;
       display:flex; align-items:center; justify-content:center; gap:8px;
       width:100%; font-family:inherit; transition:background 0.2s;
     }
-    .submit-btn:hover { background:var(--navy-mid); }
+    .submit-btn:hover { background:var(--green-mid); }
 
     /* FOOTER */
-    .footer { background:var(--navy); padding:2rem 2.5rem; }
+    .footer { background:var(--black); padding:2rem 2.5rem; }
     .footer-top { display:flex; align-items:center; justify-content:space-between; margin-bottom:0.8rem; flex-wrap:wrap; gap:1rem; }
-    .footer-logo { font-size:15px; font-weight:700; color:var(--white); }
-    .footer-logo span { color:#5BC5F0; }
-    .footer-copy { font-size:11px; color:rgba(255,255,255,0.35); }
-    .footer-info { font-size:11.5px; color:rgba(255,255,255,0.35); line-height:1.8; }
+    .footer-logo img { height:28px; width:auto; filter:brightness(0) invert(1); opacity:0.85; }
+    .footer-copy { font-size:11px; color:rgba(255,255,255,0.3); }
+    .footer-info { font-size:11.5px; color:rgba(255,255,255,0.3); line-height:1.8; }
 
     .divider { height:1px; background:var(--border); margin:0 2.5rem; }
     #products, #business, #about, #contact { scroll-margin-top:64px; }
@@ -151,7 +165,9 @@
 <body>
 
   <nav class="nav">
-    <a class="nav-logo" href="#">삼영<span>인터텍</span></a>
+    <a class="nav-logo" href="#">
+      <img src="logo.png" alt="삼영인터텍 로고">
+    </a>
     <div class="nav-right">
       <div class="nav-links">
         <a href="#products" data-ko="제품안내" data-en="Products">제품안내</a>
@@ -237,7 +253,7 @@
       <div class="flow-arrow"><i class="ti ti-arrow-right" aria-hidden="true"></i></div>
       <div class="flow-node hl">
         <div class="fn-title">🎨 Yarn Designer</div>
-        <div class="fn-sub" data-ko="삼영인터텍" data-en="Samyoung Intertec">삼영인터텍</div>
+        <div class="fn-sub">삼영인터텍</div>
       </div>
       <div class="flow-arrow"><i class="ti ti-arrow-right" aria-hidden="true"></i></div>
       <div class="flow-node">
@@ -309,7 +325,7 @@
           <i class="ti ti-mail" aria-hidden="true"></i>
           <div>
             <div class="ci-label">Email</div>
-            <div class="ci-value small"><a href="mailto:syintertec@gmail.com" style="color:var(--accent);text-decoration:none;">syintertec@gmail.com</a></div>
+            <div class="ci-value small"><a href="mailto:syintertec@gmail.com" style="color:var(--green);text-decoration:none;">syintertec@gmail.com</a></div>
           </div>
         </div>
         <div class="ci-item">
@@ -321,8 +337,8 @@
         </div>
       </div>
       <div class="contact-form">
-        <input type="text" placeholder="회사명 / 담당자명 (Company / Name)">
-        <input type="email" placeholder="Email">
+        <input type="text" id="f-name" placeholder="회사명 / 담당자명 (Company / Name)">
+        <input type="email" id="f-email" placeholder="Email">
         <input type="text" placeholder="Tel / WhatsApp">
         <select>
           <option value="">문의 유형 선택 / Select inquiry type</option>
@@ -344,7 +360,7 @@
   <!-- FOOTER -->
   <footer class="footer">
     <div class="footer-top">
-      <div class="footer-logo">삼영<span>인터텍</span> · Samyoung Intertec Co., Ltd.</div>
+      <div class="footer-logo"><img src="logo.png" alt="삼영인터텍"></div>
       <div class="footer-copy">© 2025 Samyoung Intertec. All rights reserved.</div>
     </div>
     <div class="footer-info">
@@ -354,39 +370,23 @@
 
   <script>
     var T = {
-      'hero-h1': {
-        ko: '원사를 <em>설계</em>하는 사람,<br>삼영인터텍입니다',
-        en: 'Designed by a<br><em>Yarn Designer</em>'
-      },
-      'hero-role-txt': {
-        ko: '어떤 원사를, 어디서, 어떻게 — 처음부터 끝까지 직접 디자인합니다',
-        en: 'What yarn, where, and how — designed end-to-end, every time.'
-      },
-      'hero-sub': {
-        ko: 'ITY · ACY 전문 생산·판매, DTY 글로벌 소싱.<br>한국·중국·베트남·대만, 17년의 네트워크로 최적의 원사를 설계해 드립니다.',
-        en: 'ITY & ACY specialty production · Global DTY sourcing.<br>17 years connecting Korea, China, Vietnam & Taiwan.'
-      },
-      'hero-btn1': { ko: '원사 설계 문의', en: 'Inquire Now' },
-      'hero-btn2': { ko: '회사 소개 보기', en: 'About Us' },
-      'submit-label': { ko: '원사 설계 문의하기', en: 'Send Inquiry' }
+      'hero-h1': { ko:'원사를 <em>설계</em>하는 사람,<br>삼영인터텍입니다', en:'Designed by a<br><em>Yarn Designer</em>' },
+      'hero-role-txt': { ko:'어떤 원사를, 어디서, 어떻게 — 처음부터 끝까지 직접 디자인합니다', en:'What yarn, where, and how — designed end-to-end, every time.' },
+      'hero-sub': { ko:'ITY · ACY 전문 생산·판매, DTY 글로벌 소싱.<br>한국·중국·베트남·대만, 17년의 네트워크로 최적의 원사를 설계해 드립니다.', en:'ITY & ACY specialty production · Global DTY sourcing.<br>17 years connecting Korea, China, Vietnam & Taiwan.' },
+      'hero-btn1': { ko:'원사 설계 문의', en:'Inquire Now' },
+      'hero-btn2': { ko:'회사 소개 보기', en:'About Us' },
+      'submit-label': { ko:'원사 설계 문의하기', en:'Send Inquiry' }
     };
-
     function setLang(lang) {
-      document.getElementById('btn-ko').classList.toggle('active', lang === 'ko');
-      document.getElementById('btn-en').classList.toggle('active', lang === 'en');
-      document.querySelectorAll('[data-ko][data-en]').forEach(function(el) {
-        el.textContent = el.getAttribute('data-' + lang);
-      });
-      Object.keys(T).forEach(function(id) {
-        var el = document.getElementById(id);
-        if (el) el.innerHTML = T[id][lang];
-      });
+      document.getElementById('btn-ko').classList.toggle('active', lang==='ko');
+      document.getElementById('btn-en').classList.toggle('active', lang==='en');
+      document.querySelectorAll('[data-ko][data-en]').forEach(function(el){ el.textContent = el.getAttribute('data-'+lang); });
+      Object.keys(T).forEach(function(id){ var el=document.getElementById(id); if(el) el.innerHTML=T[id][lang]; });
       document.documentElement.lang = lang;
     }
-
     function handleSubmit() {
-      var name = document.querySelector('input[type=text]').value;
-      var email = document.querySelector('input[type=email]').value;
+      var name = document.getElementById('f-name').value;
+      var email = document.getElementById('f-email').value;
       if (!name || !email) {
         alert('회사명/담당자명과 이메일을 입력해 주세요.\nPlease enter your name and email.');
         return;
