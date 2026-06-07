@@ -1,0 +1,398 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="삼영인터텍 — ITY 인터민글사, ACY 에어커버링사 전문 생산·판매, DTY 글로벌 소싱. 한국·중국·베트남·대만 4개국 네트워크. Yarn Designer 17년 경력.">
+  <meta name="keywords" content="삼영인터텍, ITY, ACY, DTY, 인터민글사, 에어커버링사, 원사, 폴리에스터, 스판덱스, 원사무역, Samyoung Intertec, yarn, intermingled yarn, air covering yarn">
+  <meta name="author" content="삼영인터텍 Samyoung Intertec Co., Ltd.">
+  <meta property="og:title" content="삼영인터텍 — Yarn Designer">
+  <meta property="og:description" content="ITY · ACY 전문 생산·판매, DTY 글로벌 소싱. 4개국 네트워크, 17년 경력의 원사 전문기업.">
+  <meta property="og:type" content="website">
+  <title>삼영인터텍 — Yarn Designer | ITY · ACY · DTY 원사 전문</title>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;600;700&family=Noto+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@tabler/icons-webfont@latest/dist/tabler-icons.min.css">
+  <style>
+    * { margin:0; padding:0; box-sizing:border-box; }
+    :root {
+      --navy:#0D2B45; --navy-mid:#1A4A6B; --accent:#2A8FC1;
+      --accent-light:#E6F4FB; --text-main:#1A2535; --text-muted:#5A6A7A;
+      --border:rgba(0,0,0,0.08); --white:#ffffff; --bg-light:#F7F9FC;
+    }
+    html { scroll-behavior: smooth; }
+    body { font-family:'Noto Sans KR','Noto Sans',sans-serif; color:var(--text-main); background:var(--white); }
+
+    /* NAV */
+    .nav {
+      background:var(--navy); padding:0 2.5rem;
+      display:flex; align-items:center; justify-content:space-between;
+      height:64px; position:sticky; top:0; z-index:100;
+      box-shadow:0 2px 12px rgba(0,0,0,0.15);
+    }
+    .nav-logo { font-size:20px; font-weight:700; color:var(--white); letter-spacing:0.03em; text-decoration:none; }
+    .nav-logo span { color:#5BC5F0; }
+    .nav-right { display:flex; align-items:center; gap:2rem; }
+    .nav-links { display:flex; gap:2rem; }
+    .nav-links a { font-size:13px; color:rgba(255,255,255,0.75); text-decoration:none; letter-spacing:0.04em; cursor:pointer; transition:color 0.2s; }
+    .nav-links a:hover { color:#5BC5F0; }
+    .lang-toggle { display:flex; border:1px solid rgba(255,255,255,0.25); border-radius:4px; overflow:hidden; }
+    .lang-btn { font-size:12px; font-weight:600; padding:5px 13px; cursor:pointer; border:none; background:transparent; color:rgba(255,255,255,0.55); letter-spacing:0.06em; transition:all 0.2s; }
+    .lang-btn.active { background:#5BC5F0; color:var(--navy); }
+    .lang-btn:not(.active):hover { color:var(--white); }
+
+    /* HERO */
+    .hero {
+      background:linear-gradient(135deg, var(--navy) 0%, var(--navy-mid) 60%, #1E6EA0 100%);
+      padding:6rem 2.5rem 5rem; position:relative; overflow:hidden;
+    }
+    .hero::before { content:''; position:absolute; right:-80px; top:-80px; width:500px; height:500px; border-radius:50%; border:1px solid rgba(91,197,240,0.1); }
+    .hero::after { content:''; position:absolute; right:60px; top:60px; width:300px; height:300px; border-radius:50%; border:1px solid rgba(91,197,240,0.07); }
+    .hero-eyebrow { display:flex; align-items:center; gap:10px; margin-bottom:1.4rem; }
+    .eyebrow-badge { font-size:10px; font-weight:700; letter-spacing:0.2em; text-transform:uppercase; background:rgba(91,197,240,0.15); color:#5BC5F0; border:1px solid rgba(91,197,240,0.35); padding:5px 14px; border-radius:100px; }
+    .eyebrow-line { height:1px; width:40px; background:rgba(91,197,240,0.3); }
+    .eyebrow-co { font-size:11px; color:rgba(255,255,255,0.4); letter-spacing:0.1em; }
+    .hero h1 { font-size:2.6rem; font-weight:700; color:var(--white); line-height:1.35; max-width:580px; margin-bottom:0.6rem; }
+    .hero h1 em { font-style:normal; color:#5BC5F0; }
+    .hero-role { display:inline-flex; align-items:center; gap:8px; font-size:13px; font-weight:600; color:rgba(255,255,255,0.5); margin-bottom:1.5rem; letter-spacing:0.06em; }
+    .hero-role i { font-size:15px; color:#5BC5F0; }
+    .hero-sub { font-size:14.5px; color:rgba(255,255,255,0.65); line-height:1.88; max-width:480px; margin-bottom:2.2rem; }
+    .hero-btns { display:flex; gap:12px; flex-wrap:wrap; }
+    .btn-primary { font-size:13px; font-weight:700; background:#5BC5F0; color:var(--navy); border:none; padding:12px 28px; border-radius:4px; cursor:pointer; font-family:inherit; transition:background 0.2s; text-decoration:none; display:inline-block; }
+    .btn-primary:hover { background:#7DD4F5; }
+    .btn-ghost { font-size:13px; font-weight:500; background:transparent; color:rgba(255,255,255,0.85); border:1px solid rgba(255,255,255,0.3); padding:12px 28px; border-radius:4px; cursor:pointer; font-family:inherit; transition:all 0.2s; text-decoration:none; display:inline-block; }
+    .btn-ghost:hover { border-color:rgba(255,255,255,0.6); color:var(--white); }
+
+    /* STATS */
+    .stats-bar { background:var(--white); border-bottom:1px solid var(--border); padding:1.6rem 2.5rem; display:flex; }
+    .stat-item { flex:1; text-align:center; border-right:1px solid var(--border); padding:0.3rem 0; }
+    .stat-item:last-child { border-right:none; }
+    .stat-num { font-size:22px; font-weight:700; color:var(--navy); line-height:1.2; }
+    .stat-label { font-size:11px; color:var(--text-muted); margin-top:3px; letter-spacing:0.04em; }
+
+    /* SECTIONS */
+    .section { padding:4rem 2.5rem; }
+    .section-alt { background:var(--bg-light); }
+    .section-label { font-size:10px; font-weight:700; letter-spacing:0.25em; color:var(--accent); text-transform:uppercase; margin-bottom:0.5rem; }
+    .section-title { font-size:1.7rem; font-weight:700; color:var(--navy); margin-bottom:0.7rem; }
+    .section-desc { font-size:13.5px; color:var(--text-muted); line-height:1.82; max-width:540px; margin-bottom:2.4rem; }
+
+    /* PRODUCTS */
+    .product-grid { display:grid; grid-template-columns:repeat(3,1fr); gap:16px; }
+    @media(max-width:700px){ .product-grid { grid-template-columns:1fr; } }
+    .product-card { background:var(--white); border:1px solid var(--border); border-radius:8px; padding:1.5rem 1.3rem; position:relative; transition:box-shadow 0.2s, transform 0.2s; }
+    .product-card:hover { transform:translateY(-3px); box-shadow:0 8px 28px rgba(13,43,69,0.1); }
+    .product-card.featured { border-color:var(--accent); border-width:2px; }
+    .product-icon { width:40px; height:40px; background:var(--accent-light); border-radius:8px; display:flex; align-items:center; justify-content:center; margin-bottom:1rem; }
+    .product-icon i { font-size:20px; color:var(--accent); }
+    .product-card h3 { font-size:14px; font-weight:700; color:var(--navy); margin-bottom:0.5rem; }
+    .product-card p { font-size:12.5px; color:var(--text-muted); line-height:1.72; }
+    .product-badge { position:absolute; top:1rem; right:1rem; font-size:10px; font-weight:700; background:var(--accent); color:var(--white); padding:3px 10px; border-radius:100px; }
+    .source-tags { display:flex; flex-wrap:wrap; gap:5px; margin-top:0.9rem; }
+    .tag { font-size:10px; font-weight:500; background:var(--bg-light); color:var(--text-muted); padding:3px 9px; border-radius:100px; border:1px solid var(--border); }
+
+    /* FLOW */
+    .flow-row { display:flex; align-items:center; gap:8px; margin-bottom:12px; flex-wrap:wrap; }
+    .flow-node { flex:1; min-width:90px; background:var(--white); border:1px solid var(--border); border-radius:8px; padding:1rem; text-align:center; }
+    .flow-node.hl { background:var(--navy); border-color:var(--navy); }
+    .fn-title { font-size:13px; font-weight:700; color:var(--navy); margin-bottom:3px; }
+    .fn-sub { font-size:11px; color:var(--text-muted); }
+    .hl .fn-title { color:var(--white); }
+    .hl .fn-sub { color:rgba(255,255,255,0.55); }
+    .flow-arrow { color:var(--accent); font-size:20px; flex-shrink:0; }
+
+    /* ABOUT */
+    .about-grid { display:grid; grid-template-columns:1fr 1fr; gap:3rem; align-items:start; }
+    @media(max-width:700px){ .about-grid { grid-template-columns:1fr; } }
+    .about-text p { font-size:13.5px; color:var(--text-muted); line-height:1.9; margin-bottom:1rem; }
+    .about-highlights { display:flex; flex-direction:column; gap:10px; }
+    .hl-item { display:flex; gap:12px; align-items:flex-start; padding:1rem 1.1rem; background:var(--white); border:1px solid var(--border); border-radius:8px; }
+    .hl-icon { width:32px; height:32px; background:var(--accent-light); border-radius:6px; display:flex; align-items:center; justify-content:center; flex-shrink:0; }
+    .hl-icon i { font-size:16px; color:var(--accent); }
+    .hl-t { font-size:13px; font-weight:700; color:var(--navy); margin-bottom:2px; }
+    .hl-d { font-size:12px; color:var(--text-muted); line-height:1.5; }
+
+    /* CONTACT */
+    .contact-grid { display:grid; grid-template-columns:1fr 1fr; gap:3rem; }
+    @media(max-width:700px){ .contact-grid { grid-template-columns:1fr; } }
+    .contact-info { display:flex; flex-direction:column; gap:16px; }
+    .ci-item { display:flex; gap:12px; align-items:flex-start; }
+    .ci-item i { font-size:17px; color:var(--accent); margin-top:2px; flex-shrink:0; }
+    .ci-label { font-size:11px; color:var(--text-muted); margin-bottom:2px; }
+    .ci-value { font-size:13.5px; font-weight:500; color:var(--text-main); line-height:1.6; }
+    .ci-value.small { font-size:13px; }
+    .contact-form { display:flex; flex-direction:column; gap:10px; }
+    .contact-form input,.contact-form textarea,.contact-form select {
+      font-size:13px; background:var(--white); border:1px solid #dde3ea;
+      border-radius:5px; padding:10px 13px; color:var(--text-main); width:100%;
+      outline:none; transition:border-color 0.2s; font-family:inherit;
+    }
+    .contact-form input:focus,.contact-form textarea:focus,.contact-form select:focus { border-color:var(--accent); }
+    .contact-form textarea { min-height:100px; resize:vertical; }
+    .submit-btn {
+      font-size:13px; font-weight:700; background:var(--navy); color:var(--white);
+      border:none; padding:13px 24px; border-radius:5px; cursor:pointer;
+      display:flex; align-items:center; justify-content:center; gap:8px;
+      width:100%; font-family:inherit; transition:background 0.2s;
+    }
+    .submit-btn:hover { background:var(--navy-mid); }
+
+    /* FOOTER */
+    .footer { background:var(--navy); padding:2rem 2.5rem; }
+    .footer-top { display:flex; align-items:center; justify-content:space-between; margin-bottom:0.8rem; flex-wrap:wrap; gap:1rem; }
+    .footer-logo { font-size:15px; font-weight:700; color:var(--white); }
+    .footer-logo span { color:#5BC5F0; }
+    .footer-copy { font-size:11px; color:rgba(255,255,255,0.35); }
+    .footer-info { font-size:11.5px; color:rgba(255,255,255,0.35); line-height:1.8; }
+
+    .divider { height:1px; background:var(--border); margin:0 2.5rem; }
+    #products, #business, #about, #contact { scroll-margin-top:64px; }
+  </style>
+</head>
+<body>
+
+  <nav class="nav">
+    <a class="nav-logo" href="#">삼영<span>인터텍</span></a>
+    <div class="nav-right">
+      <div class="nav-links">
+        <a href="#products" data-ko="제품안내" data-en="Products">제품안내</a>
+        <a href="#business" data-ko="사업영역" data-en="Business">사업영역</a>
+        <a href="#about" data-ko="회사소개" data-en="About">회사소개</a>
+        <a href="#contact" data-ko="문의하기" data-en="Contact">문의하기</a>
+      </div>
+      <div class="lang-toggle">
+        <button class="lang-btn active" id="btn-ko" onclick="setLang('ko')">KO</button>
+        <button class="lang-btn" id="btn-en" onclick="setLang('en')">EN</button>
+      </div>
+    </div>
+  </nav>
+
+  <!-- HERO -->
+  <section class="hero">
+    <div class="hero-eyebrow">
+      <div class="eyebrow-badge">YARN DESIGNER</div>
+      <div class="eyebrow-line"></div>
+      <div class="eyebrow-co">Samyoung Intertec Co., Ltd.</div>
+    </div>
+    <h1 id="hero-h1">원사를 <em>설계</em>하는 사람,<br>삼영인터텍입니다</h1>
+    <div class="hero-role">
+      <i class="ti ti-palette" aria-hidden="true"></i>
+      <span id="hero-role-txt">어떤 원사를, 어디서, 어떻게 — 처음부터 끝까지 직접 디자인합니다</span>
+    </div>
+    <p class="hero-sub" id="hero-sub">ITY · ACY 전문 생산·판매, DTY 글로벌 소싱.<br>한국·중국·베트남·대만, 17년의 네트워크로 최적의 원사를 설계해 드립니다.</p>
+    <div class="hero-btns">
+      <a href="#contact" class="btn-primary" id="hero-btn1">원사 설계 문의</a>
+      <a href="#about" class="btn-ghost" id="hero-btn2">회사 소개 보기</a>
+    </div>
+  </section>
+
+  <!-- STATS -->
+  <div class="stats-bar">
+    <div class="stat-item"><div class="stat-num">17<span data-ko="년" data-en="yrs">년</span></div><div class="stat-label" data-ko="얀 디자인 경력" data-en="Yarn Design Experience">얀 디자인 경력</div></div>
+    <div class="stat-item"><div class="stat-num">ITY · ACY</div><div class="stat-label" data-ko="핵심 주력 품목" data-en="Core Specialty">핵심 주력 품목</div></div>
+    <div class="stat-item"><div class="stat-num">4<span data-ko="개국" data-en=" Countries">개국</span></div><div class="stat-label" data-ko="소싱 네트워크" data-en="Sourcing Network">소싱 네트워크</div></div>
+    <div class="stat-item"><div class="stat-num">B2B</div><div class="stat-label" data-ko="전문 공급 체계" data-en="Professional Supply">전문 공급 체계</div></div>
+  </div>
+
+  <!-- PRODUCTS -->
+  <section class="section" id="products">
+    <div class="section-label">Products</div>
+    <div class="section-title" data-ko="취급 원사 제품" data-en="Yarn Products">취급 원사 제품</div>
+    <p class="section-desc" data-ko="ITY·ACY 전문 생산·판매부터 DTY 글로벌 소싱까지 — Yarn Designer가 직접 설계한 최적의 원사를 공급합니다." data-en="From specialty ITY & ACY production to global DTY sourcing — every solution designed by a Yarn Designer.">ITY·ACY 전문 생산·판매부터 DTY 글로벌 소싱까지 — Yarn Designer가 직접 설계한 최적의 원사를 공급합니다.</p>
+    <div class="product-grid">
+      <div class="product-card featured">
+        <div class="product-badge" data-ko="주력" data-en="Flagship">주력</div>
+        <div class="product-icon"><i class="ti ti-wave-sine" aria-hidden="true"></i></div>
+        <h3>ITY — Intermingled Textured Yarn</h3>
+        <p data-ko="인터민글 가공사 전문 생산·판매. 소프트한 터치와 탁월한 볼륨감으로 스포츠웨어, 이너웨어, 기능성 원단에 최적화된 핵심 품목입니다." data-en="Core specialty in ITY production & sales. Soft hand-feel and excellent bulk — ideal for sportswear, innerwear and functional fabrics.">인터민글 가공사 전문 생산·판매. 소프트한 터치와 탁월한 볼륨감으로 스포츠웨어, 이너웨어, 기능성 원단에 최적화된 핵심 품목입니다.</p>
+        <div class="source-tags"><span class="tag">🇰🇷 Korea</span><span class="tag">🇨🇳 China</span><span class="tag">🇻🇳 Vietnam</span><span class="tag">🇹🇼 Taiwan</span></div>
+      </div>
+      <div class="product-card featured">
+        <div class="product-badge" data-ko="주력" data-en="Flagship">주력</div>
+        <div class="product-icon"><i class="ti ti-line-dashed" aria-hidden="true"></i></div>
+        <h3>ACY — Air Covering Yarn</h3>
+        <p data-ko="에어 커버링 전문사. 스판덱스 커버링으로 탄성과 강도를 동시에 구현. 레깅스·스포츠웨어·양말 등 스트레치 원단의 필수 소재입니다." data-en="Spandex-based air covering yarn with stretch and strength. Essential for leggings, sportswear, socks and all stretch fabric applications.">에어 커버링 전문사. 스판덱스 커버링으로 탄성과 강도를 동시에 구현. 레깅스·스포츠웨어·양말 등 스트레치 원단의 필수 소재입니다.</p>
+        <div class="source-tags"><span class="tag">🇰🇷 Korea</span><span class="tag">🇨🇳 China</span><span class="tag">🇹🇼 Taiwan</span></div>
+      </div>
+      <div class="product-card">
+        <div class="product-icon"><i class="ti ti-arrows-transfer-down" aria-hidden="true"></i></div>
+        <h3>DTY — Draw Textured Yarn</h3>
+        <p data-ko="폴리에스터 연신가공사. 4개국 소싱 네트워크로 가격 경쟁력과 안정적 공급을 동시에 실현합니다." data-en="Polyester draw textured yarn sourced across 4 countries — competitive pricing with stable, reliable supply.">폴리에스터 연신가공사. 4개국 소싱 네트워크로 가격 경쟁력과 안정적 공급을 동시에 실현합니다.</p>
+        <div class="source-tags"><span class="tag">🇰🇷 Korea</span><span class="tag">🇨🇳 China</span><span class="tag">🇻🇳 Vietnam</span><span class="tag">🇹🇼 Taiwan</span></div>
+      </div>
+    </div>
+  </section>
+
+  <div class="divider"></div>
+
+  <!-- BUSINESS -->
+  <section class="section section-alt" id="business">
+    <div class="section-label">Business</div>
+    <div class="section-title" data-ko="글로벌 소싱 네트워크" data-en="Global Sourcing Network">글로벌 소싱 네트워크</div>
+    <p class="section-desc" data-ko="4개국 생산처와 직접 연결 — 납기·품질·가격, 세 가지를 동시에 설계합니다." data-en="Direct links to 4-country production — lead time, quality and price all designed together.">4개국 생산처와 직접 연결 — 납기·품질·가격, 세 가지를 동시에 설계합니다.</p>
+    <div class="flow-row">
+      <div class="flow-node"><div class="fn-title">🇨🇳 <span data-ko="중국" data-en="China">중국</span></div><div class="fn-sub">ITY · ACY · DTY</div></div>
+      <div class="flow-node"><div class="fn-title">🇻🇳 <span data-ko="베트남" data-en="Vietnam">베트남</span></div><div class="fn-sub">DTY</div></div>
+      <div class="flow-node"><div class="fn-title">🇹🇼 <span data-ko="대만" data-en="Taiwan">대만</span></div><div class="fn-sub">ITY · ACY</div></div>
+      <div class="flow-node"><div class="fn-title">🇰🇷 <span data-ko="한국" data-en="Korea">한국</span></div><div class="fn-sub" data-ko="ITY · ACY 생산" data-en="ITY · ACY Production">ITY · ACY 생산</div></div>
+      <div class="flow-arrow"><i class="ti ti-arrow-right" aria-hidden="true"></i></div>
+      <div class="flow-node hl">
+        <div class="fn-title">🎨 Yarn Designer</div>
+        <div class="fn-sub" data-ko="삼영인터텍" data-en="Samyoung Intertec">삼영인터텍</div>
+      </div>
+      <div class="flow-arrow"><i class="ti ti-arrow-right" aria-hidden="true"></i></div>
+      <div class="flow-node">
+        <div class="fn-title" data-ko="글로벌 바이어" data-en="Global Buyers">글로벌 바이어</div>
+        <div class="fn-sub" data-ko="최적 원사 납품" data-en="Optimized Yarn Supply">최적 원사 납품</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ABOUT -->
+  <section class="section" id="about">
+    <div class="section-label">About</div>
+    <div class="section-title" data-ko="삼영인터텍 소개" data-en="About Samyoung Intertec">삼영인터텍 소개</div>
+    <div class="about-grid">
+      <div class="about-text">
+        <p data-ko="'Yarn Designer'란 단순히 원사를 팔고 사는 것이 아닙니다. 고객의 최종 원단 목적에 맞는 원사를 처음부터 설계하고, 최적의 생산처를 선정하여 공급하는 전문가입니다."
+           data-en="A 'Yarn Designer' doesn't simply buy and sell yarn. It means designing the right yarn solution from scratch for each client's end fabric, then selecting and coordinating the optimal production source.">'Yarn Designer'란 단순히 원사를 팔고 사는 것이 아닙니다. 고객의 최종 원단 목적에 맞는 원사를 처음부터 설계하고, 최적의 생산처를 선정하여 공급하는 전문가입니다.</p>
+        <p data-ko="17년의 현장 경험, 4개국 네트워크, ITY·ACY 전문성 — 이 세 가지가 삼영인터텍만의 얀 디자인 역량입니다."
+           data-en="17 years of field experience, a 4-country network, and deep ITY & ACY expertise — these three pillars define Samyoung Intertec's Yarn Design capability.">17년의 현장 경험, 4개국 네트워크, ITY·ACY 전문성 — 이 세 가지가 삼영인터텍만의 얀 디자인 역량입니다.</p>
+      </div>
+      <div class="about-highlights">
+        <div class="hl-item">
+          <div class="hl-icon"><i class="ti ti-palette" aria-hidden="true"></i></div>
+          <div><div class="hl-t">Yarn Designer</div><div class="hl-d" data-ko="고객 목적에 맞는 원사 솔루션 설계" data-en="Custom yarn solutions designed for each client">고객 목적에 맞는 원사 솔루션 설계</div></div>
+        </div>
+        <div class="hl-item">
+          <div class="hl-icon"><i class="ti ti-globe" aria-hidden="true"></i></div>
+          <div><div class="hl-t" data-ko="4개국 직접 소싱" data-en="Direct 4-Country Sourcing">4개국 직접 소싱</div><div class="hl-d" data-ko="한·중·베·대만 생산처 직접 연결" data-en="Korea · China · Vietnam · Taiwan">한·중·베·대만 생산처 직접 연결</div></div>
+        </div>
+        <div class="hl-item">
+          <div class="hl-icon"><i class="ti ti-award" aria-hidden="true"></i></div>
+          <div><div class="hl-t" data-ko="17년 전문 경력" data-en="17 Years of Expertise">17년 전문 경력</div><div class="hl-d" data-ko="ITY·ACY 원사 시장의 깊은 이해와 신뢰" data-en="Deep trust and expertise in ITY & ACY markets">ITY·ACY 원사 시장의 깊은 이해와 신뢰</div></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <div class="divider"></div>
+
+  <!-- CONTACT -->
+  <section class="section section-alt" id="contact">
+    <div class="section-label">Contact</div>
+    <div class="section-title" data-ko="문의하기" data-en="Get in Touch">문의하기</div>
+    <p class="section-desc" data-ko="원사 선택부터 소싱까지, 먼저 물어보세요. 17년 경험으로 최적의 답을 드립니다." data-en="From yarn selection to sourcing — ask first. 17 years of experience will guide the answer.">원사 선택부터 소싱까지, 먼저 물어보세요. 17년 경험으로 최적의 답을 드립니다.</p>
+    <div class="contact-grid">
+      <div class="contact-info">
+        <div class="ci-item">
+          <i class="ti ti-building" aria-hidden="true"></i>
+          <div>
+            <div class="ci-label" data-ko="회사명" data-en="Company">회사명</div>
+            <div class="ci-value">삼영인터텍<br><span style="font-size:12px;font-weight:400;color:var(--text-muted)">Samyoung Intertec Co., Ltd.</span></div>
+          </div>
+        </div>
+        <div class="ci-item">
+          <i class="ti ti-map-pin" aria-hidden="true"></i>
+          <div>
+            <div class="ci-label" data-ko="주소" data-en="Address">주소</div>
+            <div class="ci-value small" data-ko="경상북도 경산시 자인면 한장군로 412" data-en="412 Hanjanggun-ro, Jain-myeon, Gyeongsan-si, Gyeongbuk, Korea">경상북도 경산시 자인면 한장군로 412</div>
+          </div>
+        </div>
+        <div class="ci-item">
+          <i class="ti ti-phone" aria-hidden="true"></i>
+          <div>
+            <div class="ci-label" data-ko="전화 / 팩스" data-en="Tel / Fax">전화 / 팩스</div>
+            <div class="ci-value small">T. 053-611-3032&nbsp;&nbsp;&nbsp;F. 053-615-3032</div>
+          </div>
+        </div>
+        <div class="ci-item">
+          <i class="ti ti-mail" aria-hidden="true"></i>
+          <div>
+            <div class="ci-label">Email</div>
+            <div class="ci-value small"><a href="mailto:syintertec@gmail.com" style="color:var(--accent);text-decoration:none;">syintertec@gmail.com</a></div>
+          </div>
+        </div>
+        <div class="ci-item">
+          <i class="ti ti-world" aria-hidden="true"></i>
+          <div>
+            <div class="ci-label" data-ko="소싱 국가" data-en="Sourcing Countries">소싱 국가</div>
+            <div class="ci-value small" data-ko="한국 · 중국 · 베트남 · 대만" data-en="Korea · China · Vietnam · Taiwan">한국 · 중국 · 베트남 · 대만</div>
+          </div>
+        </div>
+      </div>
+      <div class="contact-form">
+        <input type="text" placeholder="회사명 / 담당자명 (Company / Name)">
+        <input type="email" placeholder="Email">
+        <input type="text" placeholder="Tel / WhatsApp">
+        <select>
+          <option value="">문의 유형 선택 / Select inquiry type</option>
+          <option>ITY 공급 문의 / ITY Supply</option>
+          <option>ACY 공급 문의 / ACY Supply</option>
+          <option>DTY 소싱 문의 / DTY Sourcing</option>
+          <option>원사 설계 컨설팅 / Yarn Design Consulting</option>
+          <option>기타 / Other</option>
+        </select>
+        <textarea placeholder="문의 내용 / Message"></textarea>
+        <button class="submit-btn" onclick="handleSubmit()">
+          <i class="ti ti-send" aria-hidden="true"></i>
+          <span id="submit-label">원사 설계 문의하기</span>
+        </button>
+      </div>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer class="footer">
+    <div class="footer-top">
+      <div class="footer-logo">삼영<span>인터텍</span> · Samyoung Intertec Co., Ltd.</div>
+      <div class="footer-copy">© 2025 Samyoung Intertec. All rights reserved.</div>
+    </div>
+    <div class="footer-info">
+      경상북도 경산시 자인면 한장군로 412 &nbsp;|&nbsp; T. 053-611-3032 &nbsp;|&nbsp; F. 053-615-3032 &nbsp;|&nbsp; syintertec@gmail.com
+    </div>
+  </footer>
+
+  <script>
+    var T = {
+      'hero-h1': {
+        ko: '원사를 <em>설계</em>하는 사람,<br>삼영인터텍입니다',
+        en: 'Designed by a<br><em>Yarn Designer</em>'
+      },
+      'hero-role-txt': {
+        ko: '어떤 원사를, 어디서, 어떻게 — 처음부터 끝까지 직접 디자인합니다',
+        en: 'What yarn, where, and how — designed end-to-end, every time.'
+      },
+      'hero-sub': {
+        ko: 'ITY · ACY 전문 생산·판매, DTY 글로벌 소싱.<br>한국·중국·베트남·대만, 17년의 네트워크로 최적의 원사를 설계해 드립니다.',
+        en: 'ITY & ACY specialty production · Global DTY sourcing.<br>17 years connecting Korea, China, Vietnam & Taiwan.'
+      },
+      'hero-btn1': { ko: '원사 설계 문의', en: 'Inquire Now' },
+      'hero-btn2': { ko: '회사 소개 보기', en: 'About Us' },
+      'submit-label': { ko: '원사 설계 문의하기', en: 'Send Inquiry' }
+    };
+
+    function setLang(lang) {
+      document.getElementById('btn-ko').classList.toggle('active', lang === 'ko');
+      document.getElementById('btn-en').classList.toggle('active', lang === 'en');
+      document.querySelectorAll('[data-ko][data-en]').forEach(function(el) {
+        el.textContent = el.getAttribute('data-' + lang);
+      });
+      Object.keys(T).forEach(function(id) {
+        var el = document.getElementById(id);
+        if (el) el.innerHTML = T[id][lang];
+      });
+      document.documentElement.lang = lang;
+    }
+
+    function handleSubmit() {
+      var name = document.querySelector('input[type=text]').value;
+      var email = document.querySelector('input[type=email]').value;
+      if (!name || !email) {
+        alert('회사명/담당자명과 이메일을 입력해 주세요.\nPlease enter your name and email.');
+        return;
+      }
+      window.location.href = 'mailto:syintertec@gmail.com?subject=삼영인터텍 문의&body=회사명/담당자: ' + name;
+    }
+  </script>
+</body>
+</html>
